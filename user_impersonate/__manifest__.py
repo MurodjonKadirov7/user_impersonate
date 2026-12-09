@@ -1,7 +1,7 @@
 # Copyright todoo.uz. License LGPL-3.
 {
     'name': 'Login as User | Impersonate User without Password',
-    'version': '19.0.1.0.1',
+    'version': '20.0.1.0.1',
     'category': 'Extra Tools',
     'summary': 'Login as user: an administrator impersonates any internal user and sees Odoo '
                'exactly as that user does, without knowing or changing the password; red top bar, '
@@ -37,7 +37,7 @@ name, as Odoo has only one current user per request.
     'images': ['static/description/banner.png'],
     'depends': ['web'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'views/res_users_views.xml',
         'views/impersonation_log_views.xml',
     ],

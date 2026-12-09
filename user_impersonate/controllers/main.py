@@ -1,5 +1,6 @@
 from odoo import fields, http
 from odoo.http import request
+from odoo.http.session import logout
 
 from ..models.res_users import SESSION_IMPERSONATOR, SESSION_LOG, _switch_session_user
 
@@ -24,7 +25,7 @@ class ImpersonationController(http.Controller):
         admin = env['res.users'].sudo().browse(admin_id).exists()
         if not admin or not admin.active or not admin._is_system():
             # The administrator lost the right meanwhile: no way back, log in again.
-            session.logout(keep_db=True)
+            logout(session, keep_db=True)
             return {'url': '/web/login'}
 
         _switch_session_user(session, env, admin)

@@ -7,7 +7,6 @@ import { session } from "@web/session";
 
 export class ImpersonationBadge extends Component {
     static template = "user_impersonate.ImpersonationBadge";
-    static props = {};
 
     setup() {
         this.impersonator = session.impersonator;

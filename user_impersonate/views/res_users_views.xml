@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
             <header position="inside">
                 <field name="can_impersonate" invisible="1"/>
-                <button name="action_impersonate" type="object" icon="fa-user-secret"
+                <button name="action_impersonate" type="object" icon="login"
                         string="Log in as this user" class="btn-secondary"
                         groups="base.group_system" invisible="not can_impersonate"
                         confirm="You will see Odoo exactly as this user does, and everything you do will be recorded under this user's name. The red badge at the top brings you back. Continue?"/>

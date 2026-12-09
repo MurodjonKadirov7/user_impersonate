@@ -2,6 +2,8 @@
 .o_main_navbar:has(.o_impersonation_badge) {
     background-color: #b02a37 !important;
     border-bottom-color: #842029 !important;
+    // 20: menyu va systray tugmalari fonni shu o'zgaruvchidan oladi (web navbar.scss:165)
+    --NavBar-entry-backgroundColor: #b02a37;
 }
 
 .o_impersonation_badge {

@@ -1,6 +1,6 @@
 # Login as User
 
-A free Odoo 19 module: an administrator logs in as an ordinary user to see
+A free Odoo 20 module: an administrator logs in as an ordinary user to see
 Odoo exactly as that user does, without knowing or changing the password.
 
 ![Login as User](user_impersonate/static/description/banner.png)
@@ -20,7 +20,7 @@ account** button returns to the administrator's own session.
 Everything done while impersonating is recorded under the impersonated user's
 name, as Odoo has only one current user per request.
 
-- Odoo 19 Community and Enterprise; depends on `web` only.
+- Odoo 20 Community and Enterprise; depends on `web` only.
 - Translations: English, Russian, Uzbek.
 
 ## Installation
