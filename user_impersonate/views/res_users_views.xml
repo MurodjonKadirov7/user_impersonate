@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_impersonate" model="ir.ui.view">
+        <field name="name">res.users.form.impersonate</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <field name="can_impersonate" invisible="1"/>
+                <button name="action_impersonate" type="object" icon="fa-user-secret"
+                        string="Log in as this user" class="btn-secondary"
+                        groups="base.group_system" invisible="not can_impersonate"
+                        confirm="You will see Odoo exactly as this user does, and everything you do will be recorded under this user's name. The red badge at the top brings you back. Continue?"/>
+            </header>
+        </field>
+    </record>
+</odoo>

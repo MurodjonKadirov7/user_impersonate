@@ -1,0 +1,10 @@
+// The whole top bar turns red, so nobody forgets whose account this is.
+.o_main_navbar:has(.o_impersonation_badge) {
+    background-color: #b02a37 !important;
+    border-bottom-color: #842029 !important;
+}
+
+.o_impersonation_badge {
+    color: #fff;
+    white-space: nowrap;
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="user_impersonate.ImpersonationBadge">
+        <div class="o_impersonation_badge d-flex align-items-center gap-2 px-2">
+            <i class="fa fa-user-secret"/>
+            <span class="d-none d-md-inline">Working as <b t-esc="userName"/></span>
+            <button type="button" class="btn btn-sm btn-light py-0" t-on-click="onBack"
+                    t-att-title="impersonator.name">
+                Back to my account
+            </button>
+        </div>
+    </t>
+</templates>
