@@ -1,5 +1,8 @@
+import json
+
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import HttpCase, tagged, new_test_user
+from odoo.tests.common import HOST
 
 
 @tagged('post_install', '-at_install')
@@ -16,11 +19,24 @@ class TestUserImpersonate(HttpCase):
         cls.portal = new_test_user(cls.env, 'imp_portal', groups='base.group_portal')
         cls.Log = cls.env['res.users.impersonation.log']
 
+    def authenticate(self, user, password, **kwargs):
+        # 18: HttpCase session cookie'sini domensiz qo'yadi va server aylantirgan (rotate) cookie uni
+        # almashtirmaydi; core web/tests/test_login.py:20 dagi kabi domain=HOST bilan qo'yamiz.
+        session = super().authenticate(user, password, **kwargs)
+        self.opener.cookies.clear('', '/', 'session_id')
+        self.opener.cookies.set('session_id', session.sid, domain=HOST, path='/')
+        return session
+
     def _call_impersonate(self, user):
         return self.make_jsonrpc_request('/web/dataset/call_button/res.users/action_impersonate', {
             'model': 'res.users', 'method': 'action_impersonate',
             'args': [[user.id]], 'kwargs': {},
         })
+
+    def _jsonrpc_raw(self, route, params):
+        # 18: url_open() da json= parametri yo'q
+        return self.url_open(route, data=json.dumps({'jsonrpc': '2.0', 'method': 'call', 'params': params}),
+                             headers={'Content-Type': 'application/json'}).json()
 
     def _session_uid(self):
         return self.make_jsonrpc_request('/web/session/get_session_info')
@@ -92,16 +108,16 @@ class TestUserImpersonate(HttpCase):
     def test_admin_lost_rights_meanwhile(self):
         self.authenticate('imp_admin', 'imp_admin')
         self._call_impersonate(self.employee)
-        self.admin.group_ids -= self.env.ref('base.group_system')
+        self.admin.groups_id -= self.env.ref('base.group_system')
         self.assertEqual(self.make_jsonrpc_request('/web/impersonate/stop')['url'], '/web/login')
-        self.assertFalse(self.url_open('/web/session/get_session_info', json={'params': {}}).json().get('result', {}).get('uid'))
+        self.assertFalse(self._jsonrpc_raw('/web/session/get_session_info', {}).get('result', {}).get('uid'))
 
     def test_password_change_blocked_while_impersonating(self):
         self.authenticate('imp_admin', 'imp_admin')
         self._call_impersonate(self.employee)
         check = self.env['res.users.identitycheck'].with_user(self.employee).sudo().create({'request': '[]'})
-        res = self.url_open('/web/dataset/call_kw/res.users.identitycheck/run_check', json={'params': {
+        res = self._jsonrpc_raw('/web/dataset/call_kw/res.users.identitycheck/run_check', {
             'model': 'res.users.identitycheck', 'method': 'run_check',
             'args': [[check.id]], 'kwargs': {'context': {'password': 'imp_employee'}},
-        }}).json()
+        })
         self.assertIn('another user', res['error']['data']['message'])

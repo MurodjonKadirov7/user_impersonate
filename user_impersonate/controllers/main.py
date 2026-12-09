@@ -6,7 +6,7 @@ from ..models.res_users import SESSION_IMPERSONATOR, SESSION_LOG, _switch_sessio
 
 class ImpersonationController(http.Controller):
 
-    @http.route('/web/impersonate/stop', type='jsonrpc', auth='user')
+    @http.route('/web/impersonate/stop', type='json', auth='user')
     def impersonate_stop(self):
         """Go back from the impersonated user to the administrator who logged in as them."""
         session = request.session
